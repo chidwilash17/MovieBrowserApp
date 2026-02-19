@@ -94,8 +94,8 @@ class _MovieListScreenState extends State<MovieListScreen>
   bool csvIsLoaded = false;
 
   // API Keys
-  final String omdbApiKey = '52709a6e';
-  final String youtubeApiKey = 'AIzaSyAhF6uwssiJtYSqW_WDk_Rf9Os1wTc0_Kk';
+final String omdbApiKey = const String.fromEnvironment('OMDB_API_KEY');
+final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
 
   // Language options
   final List<String> languages = [
@@ -143,7 +143,7 @@ class _MovieListScreenState extends State<MovieListScreen>
   // NEW: Load CSV file
   Future<void> _loadCSV() async {
     try {
-      print('🔄 Loading directors_movies_complete.csv...');
+
 
       final csvString = await rootBundle.loadString(
         'assets/directors_movies_complete.csv',
@@ -175,11 +175,11 @@ class _MovieListScreenState extends State<MovieListScreen>
         csvIsLoaded = true;
       });
 
-      print(
+
         '✅ Loaded ${csvAllDirectors.length} directors with ${csvTable.length - 1} movies',
       );
     } catch (e) {
-      print('⚠️ CSV not found, using API search only: $e');
+// print('⚠️ CSV not found, using API search only: $e');
       setState(() {
         csvIsLoaded = false;
       });
@@ -189,7 +189,7 @@ class _MovieListScreenState extends State<MovieListScreen>
   // NEW: Load random popular movies for home screen
   Future<void> _loadHomeMovies() async {
     try {
-      print('🏠 Loading home screen movies...');
+
 
       final teluguKeywords = ['pushpa', 'rrr', 'baahubali', 'kgf', 'salaar'];
       final hindiKeywords = ['3 idiots', 'pk', 'dangal', 'pathaan', 'jawan'];
@@ -212,10 +212,10 @@ class _MovieListScreenState extends State<MovieListScreen>
           englishMovies = englishResults;
           isLoadingHome = false;
         });
-        print('✅ Home movies loaded');
+
       }
     } catch (e) {
-      print('❌ Error loading home movies: $e');
+// print('❌ Error loading home movies: $e');
       if (mounted) {
         setState(() {
           isLoadingHome = false;
@@ -245,7 +245,7 @@ class _MovieListScreenState extends State<MovieListScreen>
         }
         await Future.delayed(Duration(milliseconds: 300));
       } catch (e) {
-        print('Error fetching $keyword: $e');
+// print('Error fetching $keyword: $e');
       }
     }
 
@@ -276,7 +276,7 @@ class _MovieListScreenState extends State<MovieListScreen>
   Future<void> fetchMovies(String query) async {
     if (query.isEmpty || !mounted) return;
 
-    print('🎬 Fetching MOVIES for: $query');
+
 
     setState(() {
       isLoading = true;
@@ -302,10 +302,10 @@ class _MovieListScreenState extends State<MovieListScreen>
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('📡 API Response: ${data['Response']}');
+
 
         if (data['Response'] == 'True' && data['Search'] != null) {
-          print('✅ Found ${data['Search'].length} movies');
+
 
           if (mounted) {
             setState(() {
@@ -314,7 +314,7 @@ class _MovieListScreenState extends State<MovieListScreen>
             });
           }
         } else {
-          print('❌ No movies found');
+// print('❌ No movies found');
           if (mounted) {
             setState(() {
               movies = [];
@@ -325,7 +325,7 @@ class _MovieListScreenState extends State<MovieListScreen>
         }
       }
     } catch (e) {
-      print('❌ Error fetching movies: $e');
+// print('❌ Error fetching movies: $e');
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -378,7 +378,7 @@ class _MovieListScreenState extends State<MovieListScreen>
     List<String> movieTitles = csvDirectorMovies[directorName]!;
     List<dynamic> enrichedMovies = [];
 
-    print(
+
       '🎬 Fetching ${movieTitles.length} movies for $directorName from CSV...',
     );
 
@@ -386,7 +386,7 @@ class _MovieListScreenState extends State<MovieListScreen>
       if (!mounted) break;
 
       String movieTitle = movieTitles[i];
-      print('   [${i + 1}/${movieTitles.length}] $movieTitle');
+
 
       try {
         final response = await http
