@@ -46,7 +46,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         }
       } catch (e) {
-        print('Error launching trailer: $e');
+// print('Error launching trailer: $e');
       } finally {
         if (mounted) {
           setState(() {
