@@ -549,7 +549,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
             Duration(milliseconds: 500),
           ); // Slower to avoid throttling
         } catch (e) {
-          print('⚠️ Error processing movie: $e');
+// print('⚠️ Error processing movie: $e');
         }
       }
 
@@ -607,7 +607,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
         }
       }
     } catch (e) {
-      print('❌ Error in director search: $e');
+// print('❌ Error in director search: $e');
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -636,7 +636,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
         }
       }
     } catch (e) {
-      print('Error fetching details for $imdbId: $e');
+// print('Error fetching details for $imdbId: $e');
     }
     return null;
   }
@@ -683,11 +683,11 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
     // Check which tab we're on
     if (_tabController.index == 1) {
       // Movies tab - search for movies
-      print('🎬 Searching MOVIES for: $query');
+
       fetchMovies(query);
     } else if (_tabController.index == 2) {
       // Directors tab - search for directors
-      print('👤 Searching DIRECTORS for: $query');
+
       fetchDirectorMovies(query);
     } else {
       // Home tab - don't search
@@ -2173,7 +2173,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
         }
       }
     } catch (e) {
-      print('YouTube search error: $e');
+// print('YouTube search error: $e');
     }
     return null;
   }
