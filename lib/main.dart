@@ -302,10 +302,10 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('📡 API Response: ${data['Response']}');
+
 
         if (data['Response'] == 'True' && data['Search'] != null) {
-          print('✅ Found ${data['Search'].length} movies');
+
 
           if (mounted) {
             setState(() {
@@ -314,7 +314,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
             });
           }
         } else {
-          print('❌ No movies found');
+            // print('❌ No movies found');
           if (mounted) {
             setState(() {
               movies = [];
@@ -325,7 +325,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
         }
       }
     } catch (e) {
-      print('❌ Error fetching movies: $e');
+// print('❌ Error fetching movies: $e');
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -378,7 +378,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
     List<String> movieTitles = csvDirectorMovies[directorName]!;
     List<dynamic> enrichedMovies = [];
 
-    print(
+
       '🎬 Fetching ${movieTitles.length} movies for $directorName from CSV...',
     );
 
@@ -386,7 +386,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
       if (!mounted) break;
 
       String movieTitle = movieTitles[i];
-      print('   [${i + 1}/${movieTitles.length}] $movieTitle');
+
 
       try {
         final response = await http
@@ -463,7 +463,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
       _showErrorSnackBar('No movies found');
     }
 
-    print('✅ Loaded ${enrichedMovies.length} movies from CSV');
+
   }
 
   // EXISTING: API-based director search (UNCHANGED - fallback)
@@ -471,7 +471,7 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
     if (!mounted) return;
 
     try {
-      print('🎬 Searching for director: $directorName');
+
 
       List<dynamic> allMovies = [];
       Set<String> uniqueImdbIds = {};
@@ -490,11 +490,11 @@ final String youtubeApiKey = const String.fromEnvironment('YOUTUBE_API_KEY');
           final data = json.decode(response.body);
           if (data['Response'] == 'True' && data['Search'] != null) {
             allMovies.addAll(data['Search']);
-            print('✅ Found ${data['Search'].length} movies');
+
           }
         }
       } catch (e) {
-        print('⚠️ Search attempt failed: $e');
+// print('⚠️ Search attempt failed: $e');
       }
 
       if (allMovies.isEmpty) {
