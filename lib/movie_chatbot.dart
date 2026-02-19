@@ -29,7 +29,7 @@ class GeminiAIService {
     try {
       final prompt = _buildPrompt(query, currentMovieTitle);
 
-      print('🔍 Sending request to Gemini API...');
+
 
       final response = await http
           .post(
@@ -71,7 +71,7 @@ class GeminiAIService {
           )
           .timeout(Duration(seconds: 30));
 
-      print('📡 Response status: ${response.statusCode}');
+
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -88,7 +88,7 @@ class GeminiAIService {
         );
       }
     } catch (e) {
-      print('❌ Error calling Gemini API: $e');
+// print('❌ Error calling Gemini API: $e');
       return _getFallbackResponse(query);
     }
   }
@@ -266,7 +266,7 @@ What would you like to explore? 🍿""";
         _scrollToBottom();
       }
     } catch (e) {
-      print('Error in chat: $e');
+// print('Error in chat: $e');
       if (mounted) {
         setState(() {
           _messages.add(
